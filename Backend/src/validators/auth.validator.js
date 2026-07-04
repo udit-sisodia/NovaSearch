@@ -48,5 +48,18 @@ const registerValidator = [
     validate,
 ];
 
-export default registerValidator;
+const loginValidator = [
+    body("email")
+        .trim()
+        .notEmpty()
+        .withMessage("Email is required")
+        .isEmail()
+        .withMessage("Please provide a valid email address")
+        .normalizeEmail(),
+    body("password")
+        .notEmpty()
+        .withMessage("Password is required"),
+    validate,
+];
 
+export { loginValidator, registerValidator };
