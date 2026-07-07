@@ -1,11 +1,11 @@
-import './App.css'
+import "./index.css"
+import { RouterProvider } from "react-router"
+import {router} from "./app.routes"
 
 function App() {
-
-  return (
-   <>
-   <div className='bg-black'></div></>
-  )
+  return <>
+    <RouterProvider router={router}/>
+  </>
 }
 
 export default App
