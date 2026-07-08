@@ -46,7 +46,7 @@ export async function registerUser(req,res){
     res.status(201).json({
         message:"User registered successfully",
         success:true,
-        data:{
+        user:{
             id:newUser._id,
             username:newUser.username,
             email:newUser.email,
@@ -104,7 +104,7 @@ export async function loginUser(req,res){
     res.status(200).json({
         message:"Login successful",
         success:true,
-        data:{
+        user:{
             id:user._id,
             username:user.username,
             email:user.email,

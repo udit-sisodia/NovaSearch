@@ -1,13 +1,27 @@
 import { useState } from "react"
+import { useAuth } from "../hooks/useAuth"
+import { useNavigate } from "react-router"
 
 export default function Register() {
   const [username, setUsername] = useState("")
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
+  const {handleRegister}=useAuth()
 
-  const handleSubmitForm = (event) => {
+  const navigate=useNavigate()
+
+
+  const handleSubmitForm = async (event) => {
     event.preventDefault()
-    console.log("Register form submitted", { username, email, password })
+    const payload={
+      username,
+      email,
+      password
+    }
+
+    // await handleRegister(payload)
+    // navigate("/")
+    // console.log("Register form submitted", { username, email, password })
     // TODO: replace with real registration action
   }
 

@@ -20,7 +20,6 @@ export default function Login() {
     await handleLogin(payload)
     navigate("/")
 
-    
     setEmail("")
     setPassword("")
   }
