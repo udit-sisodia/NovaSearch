@@ -1,11 +1,18 @@
 import { useState } from "react"
 import { useNavigate } from "react-router"
 import { useAuth } from "../hooks/useAuth"
+import { useSelector } from "react-redux"
+import { Navigate } from "react-router"
 
 export default function Login() {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
+
+  const user=useSelector(state=>state.auth.user)
+  const loading=useSelector(state=>state.auth.loading)
+
   const {handleLogin}=useAuth()
+  
 
   const navigate=useNavigate()
 
@@ -23,6 +30,11 @@ export default function Login() {
     setEmail("")
     setPassword("")
   }
+
+    if(!loading && user){
+     return <Navigate to="/" replace/>
+  }
+
 
   return (
     <div className="min-h-screen bg-[#050508] text-slate-100">
