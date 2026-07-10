@@ -4,6 +4,7 @@ import dotenv from "dotenv";
 import authRouter from "./routes/auth.routes.js";
 import morgan from "morgan"
 import cors from "cors"
+import chatRouter from "./routes/chat.routes.js"
 
 
 dotenv.config();
@@ -19,7 +20,10 @@ app.use(cors({
     credentials:true,
     methods:["GET","POST","PUT","DELETE"]
 }))
+
+
 app.use("/api/auth", authRouter);
+app.use("/api/chats",chatRouter);
 
 
 

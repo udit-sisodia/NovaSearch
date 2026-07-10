@@ -7,11 +7,6 @@ const messageSchema = new mongoose.Schema(
       ref: "Chat",
       required: [true, "Message must belong to a chat"],
     },
-    user: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "User",
-      required: [true, "Message must be from a user"],
-    },
     content: {
       type: String,
       required: [true, "Please provide message content"],
@@ -19,7 +14,7 @@ const messageSchema = new mongoose.Schema(
     },
     role: {
       type: String,
-      enum: ["user", "assistant"],
+      enum: ["user", "ai"],
       default: "user",
     },
   },
